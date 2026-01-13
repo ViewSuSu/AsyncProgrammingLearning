@@ -12,6 +12,7 @@ namespace ChannelProgramming
 
         static async Task Main(string[] args)
         {
+            //开始生产
             var task1 = CreateMessageAsync(channel.Writer, "生产者1");
             var task2 = CreateMessageAsync(channel.Writer, "生产者2");
 
