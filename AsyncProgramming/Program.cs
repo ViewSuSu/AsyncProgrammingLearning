@@ -24,6 +24,8 @@ namespace ChannelProgramming
             //开始生产
             await Task.WhenAll(task1, task2);
             Console.WriteLine($"生产完了！！！！！！");
+
+            //生产完后，通知消费者不再有数据
             channel.Writer.Complete();
             Console.ReadKey();
         }
