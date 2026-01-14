@@ -12,22 +12,28 @@ namespace ChannelProgramming
 
         static async Task Main(string[] args)
         {
+            //此时已开始消费
+            var consumers = new[]
+            {
+                ConsumeMessageAsync(channel.Reader, "消费者1"),
+                ConsumeMessageAsync(channel.Reader, "消费者2"),
+                ConsumeMessageAsync(channel.Reader, "消费者3"),
+                ConsumeMessageAsync(channel.Reader, "消费者4"),
+            };
+
             //开始生产
             var task1 = CreateMessageAsync(channel.Writer, "生产者1");
-            var task2 = CreateMessageAsync(channel.Writer, "生产者2");
-
-            //此时已开始消费
-            var consumerTask1 = ConsumeMessageAsync(channel.Reader, "消费者1");
-            var consumerTask2 = ConsumeMessageAsync(channel.Reader, "消费者2");
-            var consumerTask3 = ConsumeMessageAsync(channel.Reader, "消费者3");
-            var consumerTask4 = ConsumeMessageAsync(channel.Reader, "消费者4");
 
             //开始生产
-            await Task.WhenAll(task1, task2);
+            await Task.WhenAll(task1);
             Console.WriteLine($"生产完了！！！！！！");
 
             //生产完后，通知消费者不再有数据
             channel.Writer.Complete();
+
+            //  等消费者全部退出
+            await Task.WhenAll(consumers);
+            Console.WriteLine("所有消费者已退出");
             Console.ReadKey();
         }
 

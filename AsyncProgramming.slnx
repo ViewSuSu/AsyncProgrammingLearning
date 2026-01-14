@@ -1,3 +1,5 @@
 <Solution>
   <Project Path="AsyncProgramming/ChannelProgramming.csproj" />
+  <Project Path="SemaphoreLearning/SemaphoreLearning.csproj" Id="3ffaf7e6-ac3e-41e3-bdc1-e9cdabbb4fbb" />
+  <Project Path="ThreadLearning/ThreadLearning.csproj" Id="153de243-e428-4479-b1b6-4ff0f718050a" />
 </Solution>
